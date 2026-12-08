@@ -1,0 +1,69 @@
+name: Automated Tests
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  chat:
+    name: Reliable UDP Chat
+    runs-on: windows-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: python -m pip install -r src/chat/requirements.txt
+
+      - name: Run chat tests
+        working-directory: src/chat
+        run: python -m unittest discover -v
+
+  relay:
+    name: UDP Relay Inspector
+    runs-on: windows-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: python -m pip install -r src/chat/requirements.txt
+
+      - name: Run relay tests
+        working-directory: src/relay
+        run: python -m unittest discover -v
+
+  integration:
+    name: Real UDP Integration
+    runs-on: windows-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: python -m pip install -r src/chat/requirements.txt
+
+      - name: Test real UDP relay
+        working-directory: src/relay
+        run: python test_real_chat.py ../chat
