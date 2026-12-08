@@ -1,0 +1,9 @@
+﻿mode,loss,delay_ms,requested,delivered,missing_messages,simulated_drops,retransmissions,elapsed_s,success_pct,goodput_msg_s,in_order,failed_sequences
+UDP,0.0,0,30,30,0,0,0,0.0005,100.0,58246.55,,
+ReliableUDP,0.0,0,30,30,0,0,0,0.0248,100.0,1209.89,True,[]
+UDP,0.1,0,30,28,2,2,0,0.0004,93.33,74470.86,,
+ReliableUDP,0.1,0,30,30,0,4,4,0.9388,100.0,31.96,True,[]
+UDP,0.2,0,30,26,4,4,0,0.0001,86.67,239122.24,,
+ReliableUDP,0.2,0,30,30,0,14,12,2.1494,100.0,13.96,True,[]
+UDP,0.3,0,30,23,7,7,0,0.0001,76.67,161538.41,,
+ReliableUDP,0.3,0,30,30,0,29,20,4.8525,100.0,6.18,True,[]
